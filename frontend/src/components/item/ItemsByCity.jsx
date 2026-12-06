@@ -72,7 +72,7 @@ function ItemsByCity({ data }) {
                         {
                             renderStars(data?.rating?.average)
                         }
-                        <span className="absolute right-0 top-0">{data?.rating?.count}</span>
+                        <span className="pl-2">{data?.rating?.count}</span>
                     </div>
                     <div className="flex items-center justify-between gap-2 text-gray-800 text-lg font-semibold m-2">
                         <div>

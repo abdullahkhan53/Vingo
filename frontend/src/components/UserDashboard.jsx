@@ -8,6 +8,7 @@ import Navbar from "./Navbar";
 import ShopsByCity from "./shop/ShopsByCity.jsx";
 import ItemsByCity from "./item/ItemsByCity.jsx";
 import { useNavigate, useParams } from "react-router-dom";
+import Footer from "./Footer.jsx";
 // import { handleGetShopById } from "../axios/shop.js";
 
 function UserDashboard() {
@@ -241,7 +242,7 @@ function UserDashboard() {
                         </div>
 
             </div>
-
+            {/* <Footer/> */}
         </div>
     )
 }

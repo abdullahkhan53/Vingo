@@ -51,3 +51,15 @@ export const handleEditItem = async(itemId, formData, dispatch ) => {
         throw err;
     }
 }
+
+export const handleRating = async(itemId, rating) => {
+    try {
+        const result = await axios.post(`${serverUrl}/api/item/rating`,{
+            itemId, rating
+        },{ withCredentials: true})
+        return result.data;
+        
+    } catch(err) {
+        throw err;
+    }
+}

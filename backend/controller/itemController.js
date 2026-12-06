@@ -100,3 +100,31 @@ export const getItemById = async(req, res) => {
         return res.status(500).json({message: "Internal server error in fetching item", err})
     }
 }
+
+export const rating = async(req, res) => {
+    try {
+        let {itemId, rating} = req.body;
+        const numericRating = Number(rating);
+        if(!itemId || !Number.isInteger(numericRating) || numericRating < 1 || numericRating > 5){
+            return res.status(400).json({message: "Item ID and a rating from 1 to 5 are required"})
+        }
+        const item = await Item.findById(itemId);
+        if(!item){
+            return res.status(404).json({message: "Item not found"})
+        }
+
+        const currentCount = item.rating?.count ?? 0;
+        const currentAverage = item.rating?.average ?? 0;
+        const newCount = currentCount + 1;
+        item.rating.average = (currentAverage * currentCount + numericRating) / newCount;
+        item.rating.count = newCount;
+        await item.save();
+        
+        console.log("Item rating updated successfully", item.rating);
+
+        return res.status(200).json({rating: item.rating});
+        
+    } catch(err) {
+        return res.status(500).json({message: "Internal server error in rating item", error: err.message, err});
+    }
+}

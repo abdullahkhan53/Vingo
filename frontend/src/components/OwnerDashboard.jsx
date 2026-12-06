@@ -5,6 +5,7 @@ import { ImSpoonKnife } from "react-icons/im";
 import { useNavigate } from "react-router-dom";
 import { FaPen } from "react-icons/fa";
 import ShopItem from "./item/ShopItem";
+import Footer from "./Footer";
 
 function OwnerDashboard() {
     const {myShopData} = useSelector(state=>state.owner);
@@ -85,9 +86,9 @@ function OwnerDashboard() {
                     }
                 </div>
             }
-
+            {/* <Footer/> */}
         </div>
-
+        
     )
 }
  export default OwnerDashboard;

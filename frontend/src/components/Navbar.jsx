@@ -50,7 +50,7 @@ function Navbar() {
 
     return(
         <>
-            <div className="w-full h-[80px] flex items-center justify-between md:justify-center gap-[30px]
+            <div className="w-full h-[120px] flex items-center justify-between md:justify-center gap-[30px]
                 px-[20px] fixed top-0 z-[9999] bg-[#fff9f6] overflow-visible ">
 
                     <h1 className="text-3xl font-bold mb-2 text-[#ff4d2d]">Vingo</h1>

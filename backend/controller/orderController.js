@@ -607,3 +607,54 @@ export const verifyDeliveryOtp = async(req, res) => {
         return res.status(500).json({message: "Error in verifyDeliveryOtp controller", error});
     }
 }
+
+export const getDeliveredOrdersByHour = async(req, res) => {
+    try{
+
+        const deliveryBoyId = req.userId;
+        const startofday = new Date();
+        startofday.setHours(0, 0, 0, 0);
+        
+        if(!deliveryBoyId ) {
+            return res.status(500).json({message: "Delivery Boy Id not found"});
+        }
+        
+        const orders = await Order.find({
+            "shopOrders.assignedDeliveryBoy": deliveryBoyId,
+            "shopOrders.status": "delivered", 
+            "shopOrders.deliveredAt": { $gte: startofday}
+        }).lean()
+        
+        if(!orders || orders.length === 0) {
+            return res.status(500).json({message: "Orders not found"});
+        }
+        let totalDeliveredOrders = [];
+
+        orders.forEach(order => {
+            order.shopOrders.forEach(shopOrder => {
+                if(shopOrder.assignedDeliveryBoy.toString() === deliveryBoyId && shopOrder.status === "delivered" && shopOrder.deliveredAt >= startofday) {
+                    totalDeliveredOrders.push(shopOrder);
+                }
+            })
+        } )
+
+        let stats = {};
+
+        totalDeliveredOrders.forEach(shopOrder => {
+            const hour = new Date(shopOrder.deliveredAt).getHours();
+            stats[hour] = (stats[hour] || 0) + 1;
+        })
+
+        let formattedStats = Object.keys(stats).map(hour => ({
+            hour: parseInt(hour),
+            count: stats[hour]
+        }));
+
+        formattedStats.sort((a, b) => a.hour - b.hour);
+
+        return res.status(200).json({message: "Delivered Orders Stats", stats: formattedStats});
+
+    } catch (err) {
+        return res.status(500).json({message: "Error in getDeliveredOrdersByHour controller", error: err});
+    }
+}

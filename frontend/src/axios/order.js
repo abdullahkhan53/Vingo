@@ -126,16 +126,28 @@ export const handleSendDeliveryOtp = async(orderId, shopOrderId) => {
     }
 }
 
-export const handleVerifyDeliveryOtp = async(orderId, shopOrderId, otp) => {
+export const handleVerifyDeliveryOtp = async(orderId, shopOrderId, otp, setMessage) => {
     try {
         const result = await axios.post(`${serverUrl}api/order/verify-delivery-otp`,
             {orderId, shopOrderId, otp},
             {withCredentials: true}
         ) 
-        
+        setMessage(result.data.message)
+        location.reload();
         return result.data;
 
     } catch (error) {
+        throw error;
+    }
+}
+
+export const handleGetTodaysDeliveredOrderStats = async() => {
+    try {
+        const result = await axios.get(`${serverUrl}api/order/get-todays-delivered-order-stats`,
+            {withCredentials: true}
+        )
+        return result.data;
+    } catch(error) {
         throw error;
     }
 }

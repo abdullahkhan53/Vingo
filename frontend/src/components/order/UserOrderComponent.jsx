@@ -1,8 +1,11 @@
 import React from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { handleRating } from "../../axios/item";
 
 function UserOrderComponent({data}) {
 
+    const [selectedRating, setSelectedRating] = useState({})
     const navigate = useNavigate()
     
     const formatDate = (data) => {
@@ -13,6 +16,21 @@ function UserOrderComponent({data}) {
             year: "numeric"
         })
         
+    }
+
+    const onHandleRatingClick = async(itemId, rating) => {
+        try {
+            const result = await handleRating(itemId, rating);
+            setSelectedRating((prev) => (
+                {
+                    ...prev,
+                    [itemId]: rating
+                }
+            ))
+            console.log(result);
+        } catch(err) {
+            console.log(err);
+        }
     }
 
     return(
@@ -43,9 +61,22 @@ function UserOrderComponent({data}) {
                                     <img src={item.item?.image?.url} alt={shopOrder.shop?.name} className="w-full h-25 object-cover rounded-lg mb-1" />
                                     <p className="text-sm font-medium text-gray-600">{item.item.name} </p> 
                                     <span className="text-sm font-bold text-green-600">Qty {item.quantity} x Rs {item.item.price}</span>
-                                </div>
-                            )
-                        }
+
+                                    {
+                                        shopOrder.status === "delivered" && 
+                                        <div className="flex space-x-1 mt-2">
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                                <button key={star} className={`text-lg ${selectedRating[item.item?._id] >= star ? "text-yellow-500" : "text-gray-400"}`}
+                                                    onClick={() => onHandleRatingClick(item.item?._id, star)}>★</button>
+                                                )
+                                    )}
+                                        </div>
+                                    }
+
+                                </div>)
+                                 
+                            }
+                            
                         </div>
                         <div className="flex items-center justify-between mt-2 border-b border-gray-400 pb-2">
                             <p className="text-sm font-semibold text-gray-600">Sub Total: Rs{shopOrder.subTotal}</p>
@@ -74,3 +105,4 @@ function UserOrderComponent({data}) {
 };
 
 export default UserOrderComponent;
+
