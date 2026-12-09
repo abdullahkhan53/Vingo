@@ -129,7 +129,7 @@ function DeliveryBoyDashboard() {
                 </div>
                     
                 {/* DELIVERES ORDERS STATS */}
-               <div className="w-full h-72 bg-white p-4 rounded-xl shadow-md">
+               <div className="w-full h-72 bg-white p-4 rounded-xl shadow-md mb-3 pb-6 items-center justify-center flex flex-col">
     <h3 className="text-gray-700 font-semibold mb-2">Today's Deliveries</h3>
     
     <ResponsiveContainer width="100%" height="100%">
@@ -143,7 +143,14 @@ function DeliveryBoyDashboard() {
         </BarChart>
 
     </ResponsiveContainer>
+   
 </div>
+ {
+        todaysDeliveries && todaysDeliveries.length > 0 &&
+        <div className="rounded-lg p-2 border border-gray-300 border-shadow-md bg-white w-[50%] flex flex-col items-center justify-center pt-5 pb-5">
+            <p className="text-green-600 text-xl font-bold">Total Earnings:  Rs/{todaysDeliveries.reduce((acc, curr) => acc + curr.count * 50, 0)}</p>
+        </div>
+    }
 
                 {
                     !currentOrder && 
