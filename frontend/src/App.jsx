@@ -36,7 +36,7 @@ function App() {
   const dispatch = useDispatch()
 
   useEffect( () => {
-    const socketInstance = io("http://localhost:3000", {withCredentials: true});
+    const socketInstance = io("https://vingo-2mzj.onrender.com", {withCredentials: true});
     dispatch(setSocket(socketInstance))
    
       socketInstance.on("connect", () => {
