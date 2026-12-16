@@ -1,5 +1,5 @@
 import axios from "axios";
-const serverUrl = "http://localhost:3000"
+const serverUrl = "https://vingo-2mzj.onrender.com"
 
 export const handleSendEmail = async(data) => {
     

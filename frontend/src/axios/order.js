@@ -1,7 +1,7 @@
 import axios from "axios";
 import { setAddLastOrder, setUpdateOrderStatus } from "../redux/userSlice.js";
 
-const serverUrl = "http://localhost:3000/"
+const serverUrl = "https://vingo-2mzj.onrender.com/"
 
 
 export const handlePlaceOrder = async(formData, dispatch, paymentMethod) => {

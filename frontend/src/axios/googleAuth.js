@@ -2,7 +2,7 @@ import axios from "axios";
 // import { data } from "react-router-dom";
 import { setUserData } from "../redux/userSlice";
 
-const serverUrl = "http://localhost:3000/"
+const serverUrl = "https://vingo-2mzj.onrender.com/"
 
 
 export const handleGoogleAuth = async(formData, dispatch) => {

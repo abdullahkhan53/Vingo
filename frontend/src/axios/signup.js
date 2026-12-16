@@ -1,5 +1,5 @@
 import axios from "axios";
-const serverUrl = "http://localhost:3000/"
+const serverUrl = "https://vingo-2mzj.onrender.com/"
 import { setUserData } from "../redux/userSlice";
 
 export const handleSignup = async(data, dispatch) => {

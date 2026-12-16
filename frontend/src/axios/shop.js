@@ -2,7 +2,7 @@ import axios from "axios";
 import { setMyShopData } from "../redux/ownerSlice.js";
 import { setSearchItems } from "../redux/userSlice.js";
 
-const serverUrl = "http://localhost:3000"
+const serverUrl = "https://vingo-2mzj.onrender.com"
 
 
 export const handleAddEditShop = async(formData, dispatch) => {
