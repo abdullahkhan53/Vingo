@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import SignUp from './pages/SignUp'
 import SignIn from './pages/SignIn'
-import ForgotPassword from './pages/forgotPassword'
+import ForgotPassword from './pages/ForgotPassword'
 import useGenCurrUser from './hooks/useGenCurrUser'
 import {useDispatch, useSelector} from "react-redux";
 import Home from './pages/Home'
