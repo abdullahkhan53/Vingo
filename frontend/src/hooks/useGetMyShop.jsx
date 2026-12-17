@@ -3,7 +3,7 @@ import axios from "axios";
 import { useDispatch } from "react-redux";
 import { setMyShopData } from "../redux/ownerSlice.js";
 
-const serverUrl = "http://localhost:3000"
+const serverUrl = "https://vingo-2mzj.onrender.com"
 
 function useGetMyShop() {
     const dispatch = useDispatch();

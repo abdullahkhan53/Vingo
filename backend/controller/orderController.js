@@ -100,8 +100,8 @@ export const placeOrder = async(req, res) => {
             tbt: authToken,
             env: "sandbox",
             source: "hosted",
-            redirect_url: `http://localhost:5173/order-placed`,
-            cancel_url: "http://localhost:5173/"
+            redirect_url: `https://vingo-1-r2eq.onrender.com/order-placed`,
+            cancel_url: "https://vingo-1-r2eq.onrender.com"
         });
         
 

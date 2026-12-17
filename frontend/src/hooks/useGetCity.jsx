@@ -5,7 +5,7 @@ import { setAddress, setCity, setState, setUserData } from "../redux/userSlice";
 import useGetShopsByCity from "./useGetShopsByCity";
 import { setLocation, setLocationText } from "../redux/mapSlice";
 
-const serverUrl = "http://localhost:3000"
+const serverUrl = "https://vingo-2mzj.onrender.com"
 
 function useGetCity() {
     const userData = useSelector((state) => state.user?.userData);

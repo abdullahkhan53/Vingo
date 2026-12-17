@@ -3,7 +3,7 @@ import axios from "axios";
 import { useDispatch } from "react-redux";
 import { setMyOrders } from "../redux/userSlice.js";
 
-const serverUrl = "http://localhost:3000"
+const serverUrl = "https://vingo-2mzj.onrender.com"
 
 function useGetMyOrders() {
     const dispatch = useDispatch();

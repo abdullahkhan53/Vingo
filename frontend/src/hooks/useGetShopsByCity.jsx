@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setShopsByCity } from "../redux/userSlice.js";
 
-const serverUrl = "http://localhost:3000"
+const serverUrl = "https://vingo-2mzj.onrender.com"
 
 function useGetShopsByCity() {
 

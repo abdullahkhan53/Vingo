@@ -2,7 +2,7 @@ import axios from "axios";
 import react, { useEffect } from "react";
 import { useSelector } from "react-redux";
 
-const serverUrl = "http://localhost:3000"
+const serverUrl = "https://vingo-2mzj.onrender.com"
 
 function useGetCurrLocation() {
     const userData = useSelector((state) => state.user?.userData);

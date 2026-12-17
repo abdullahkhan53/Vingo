@@ -25,7 +25,7 @@ app.use(cookieParser());
 // Socket IO
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:5173",
+        origin: "https://vingo-1-r2eq.onrender.com",
         credentials: true,
         methods: ['GET', 'POST']
     }
@@ -35,7 +35,9 @@ app.set("io", io);
 
 // Cors
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: [
+        "https://vingo-1-r2eq.onrender.com"
+    ],
     credentials: true,
 }))
 
