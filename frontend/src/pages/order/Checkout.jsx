@@ -12,6 +12,7 @@ import axios from "axios";
 import { useDispatch } from "react-redux";
 import { setLocation, setLocationText } from "../../redux/mapSlice.js";
 import { handlePlaceOrder } from "../../axios/order.js";
+import { ClipLoader } from "react-spinners";
 
 function Checkout() {
     const dispatch = useDispatch();
@@ -20,6 +21,7 @@ function Checkout() {
     const {cartItems,totalPrice, userData} = useSelector(state => state?.user)
     const [inputAddress, setInputAddress] = useState(text || "")
     const [paymentMethod, setPaymentMethod] = useState("cod");
+    const [loading, setLoading] = useState(false);
 
     const delivery = totalPrice > 500 ? 0 : 50;
     const amountWithDelivery = totalPrice + delivery;
@@ -49,6 +51,7 @@ function Checkout() {
     }
     const onPlaceOrderClick = async() => {
         try {
+            setLoading(true);
             const formData = {
             paymentMethod,
             totalAmount: amountWithDelivery,
@@ -63,7 +66,9 @@ function Checkout() {
         navigate("/order-placed", {
             state:{ paymentMethod: paymentMethod }
         })
+        setLoading(false);
         } catch (error) {
+            setLoading(false);
             console.log("Error in Checkout.jsx onPlaceOrderClick", error)
         }
     }
@@ -149,11 +154,14 @@ function Checkout() {
                             
                             {/* ----------------- */}
                         </div>
-                        <button className="w-full bg-[#ff4d2d] text-white font-bold py-2 px-4 rounded-md hover:bg-[#ff4d2d]-300
+                        <button className="w-full bg-[#ff4d2d]/85 text-white font-bold py-2 px-4 rounded-md hover:bg-[#ff4d2d]-300
                              transition-all duration-300 ease-in-out mt-2 cursor-pointer"
+                             disabled={loading}
                              onClick={onPlaceOrderClick}>
-                                {paymentMethod === "cod" ? "Place Order" : "Pay & Place Order"}
-                            </button>
+                                {
+                                    loading ? <ClipLoader size={20} color="#ffffff" /> : (paymentMethod === "cod" ? "Place Order" : "Pay & Place Order")
+                                }
+                            </button>   
                     </section>
                 </div>
             </div>
