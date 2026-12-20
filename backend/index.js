@@ -16,6 +16,10 @@ import { socketHandler } from "./socket.js";
 const app = express();
 const server = http.createServer(app);
 const port = process.env.PORT || 3000;
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://vingo-1-r2eq.onrender.com",
+];
 
 // Prewritten Globally Middlewares --------
 app.use(express.json());
@@ -25,7 +29,7 @@ app.use(cookieParser());
 // Socket IO
 const io = new Server(server, {
     cors: {
-        origin: "https://vingo-1-r2eq.onrender.com",
+        origin: allowedOrigins,
         credentials: true,
         methods: ['GET', 'POST']
     }
@@ -35,9 +39,7 @@ app.set("io", io);
 
 // Cors
 app.use(cors({
-    origin: [
-        "https://vingo-1-r2eq.onrender.com"
-    ],
+    origin: allowedOrigins,
     credentials: true,
 }))
 

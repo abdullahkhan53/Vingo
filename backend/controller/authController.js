@@ -3,6 +3,13 @@ import bcrypt from "bcryptjs";
 import genToken from "../utils/token.js"
 import { sendMail } from "../utils/mail.js";
 
+const isProduction = process.env.NODE_ENV === "production" || process.env.RENDER === "true";
+const tokenCookieOptions = {
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    httpOnly: true
+};
+
 // import {sendMail} from "../utils/mail.js"
 
 export const signUp = async (req, res) => {
@@ -27,10 +34,8 @@ export const signUp = async (req, res) => {
         const token = await genToken(newUser._id)
 
         res.cookie("token", token, {
-            secure: false,
-            // sameSite: "lax",
+            ...tokenCookieOptions,
             maxAge: 7 * 24 * 60 * 60 * 1000,
-            httpOnly: true
         })
 
         // console.log(token)
@@ -57,10 +62,8 @@ export const signIn = async (req, res) => {
 
         const token = await genToken(user._id)
         res.cookie("token", token, {
-            secure: false,
-            // sameSite: "lax",
+            ...tokenCookieOptions,
             maxAge: 7 * 24 * 60 * 60 * 1000,
-            httpOnly: true
         })
         console.log(token);
         // console.log("RESPONSE", res.cookie)
@@ -76,8 +79,7 @@ export const signIn = async (req, res) => {
 export const logout = async(req, res) => {
     try{
         res.clearCookie("token", {
-            secure: false,
-            httpOnly: true
+            ...tokenCookieOptions
         });
         res.status(200).json({message: "You logged out"});
     } 
@@ -163,10 +165,8 @@ export const googleAuth = async(req, res) => {
         }   
             const token = await genToken(user._id)
             res.cookie("token", token, {
-                secure: false,
-                // sameSite: "strict",
+                ...tokenCookieOptions,
                 maxAge: 7 * 24 * 60 * 60 * 1000,
-                httpOnly: true
             })
             console.log(user);
             return res.status(201).json({message: "User Logged in", user})
