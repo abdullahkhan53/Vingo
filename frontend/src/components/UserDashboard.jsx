@@ -193,7 +193,7 @@ function UserDashboard() {
             </div>
 
             <div className="w-full max-w-6xl flex flex-col gap-5 items-start p-[10px] mt-[110px]">
-                <h1 className="text-gray-800 text-4xl mb-4">Find Delicious fOOd in {currCity}!</h1>
+                <h1 className="text-gray-800 text-4xl mb-4">Find Delicious food in {currCity}!</h1>
                 
                  <div className="w-full relative">
                 {/* ShopsByCity Component */}
@@ -229,7 +229,7 @@ function UserDashboard() {
             </div>
 
             <div className="w-full max-w-6xl flex flex-col gap-5 items-start p-[10px] mt-[110px]">
-                <h1 className="text-gray-800 text-4xl mb-4">Suggested fOOd Items here ..</h1>
+                <h1 className="text-gray-800 text-4xl mb-4">Suggested food Items here ..</h1>
                 
                 {/* Items in current city Component */}
                     <div className="w-full flex items-center justify-center gap-6 flex-wrap  pb-2" >
