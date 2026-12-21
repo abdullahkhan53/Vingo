@@ -7,7 +7,8 @@ const isProduction = process.env.NODE_ENV === "production" || process.env.RENDER
 const tokenCookieOptions = {
     secure: isProduction,
     sameSite: isProduction ? "none" : "lax",
-    httpOnly: true
+    httpOnly: true,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
 // import {sendMail} from "../utils/mail.js"
